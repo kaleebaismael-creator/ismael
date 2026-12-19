@@ -3,9 +3,10 @@ import { PageShell, PhotoPlaceholder } from "../../components";
 import { ventures } from "@/lib/content";
 
 export function generateStaticParams(){return ventures.map(v=>({slug:v.slug}))}
-export function generateMetadata({params}){const v=ventures.find(x=>x.slug===params.slug);return {title:v?v.name:"Not found"}}
-export default function Venture({params}){
-  const v=ventures.find(x=>x.slug===params.slug); if(!v)return notFound();
+export async function generateMetadata({params}){const {slug}=await params;const v=ventures.find(x=>x.slug===slug);return {title:v?v.name:"Not found"}}
+export default async function Venture({params}){
+  const {slug}=await params;
+  const v=ventures.find(x=>x.slug===slug); if(!v)return notFound();
   const images={
     "silicon-valley-of-africa":"/silicon-valley-of-africa.png",
     "silicon-institute-for-the-futures":"/silicon-institute-for-the-futures.png",
