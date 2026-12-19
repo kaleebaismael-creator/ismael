@@ -33,18 +33,21 @@ export default function Home() {
       <div className="shell">
         <p className="eyebrow">Selected institutions</p>
         <h2 className="display display-md" style={{margin:"18px 0 55px"}}>Building across people, ideas and purpose.</h2>
-        {ventures.map((v,i)=><article className="venture-row" key={v.slug}>
-          <div><span className="eyebrow">0{i+1} · {v.role}</span></div>
-          <div><h2 className="display" style={{fontSize:52}}>{v.name}</h2><p className="lede" style={{fontSize:24}}>{v.summary}</p><Link className="text-link" href={`/ventures/${v.slug}`}>Read the story</Link></div>
-        </article>)}
+        {ventures.map((v,i)=>{
+          const images={ "silicon-valley-of-africa":"/silicon-valley-of-africa.png","silicon-institute-for-the-futures":"/silicon-institute-for-the-futures.png","street-bridge-foundation":"/street-bridge-foundation.png" };
+          return <article className="venture-row" key={v.slug}>
+            <div className="venture-index"><span className="eyebrow">0{i+1} · {v.role}</span>{images[v.slug]&&<img src={images[v.slug]} alt="" />}</div>
+            <div><h2 className="display" style={{fontSize:52}}>{v.name}</h2><p className="lede" style={{fontSize:24}}>{v.summary}</p><Link className="text-link" href={`/ventures/${v.slug}`}>Read the story</Link></div>
+          </article>
+        })}
       </div>
     </section>
     <section className="section" style={{background:"var(--forest)",color:"var(--paper)"}}>
       <div className="shell split">
         <h2 className="display display-lg" style={{margin:0}}>Opportunity should not depend on where you begin.</h2>
         <div style={{display:"grid",gap:38}}>
-          <div><div className="display" style={{fontSize:76}}>500+</div><p>students supported through Silicon Valley of Africa.</p></div>
-          <div><div className="display" style={{fontSize:76}}>700+</div><p>children supported through the Street Bridge Foundation initiative.</p></div>
+          <div className="impact-note"><div className="display" style={{fontSize:76}}>500+</div><p><strong>Students reached.</strong> Silicon Valley of Africa has supported young computer science aspirants through mentorship and access to resources.</p></div>
+          <div className="impact-note"><div className="display" style={{fontSize:76}}>700+</div><p><strong>Children supported.</strong> Street Bridge Foundation's street-oriented initiative places dignity and human development at the centre.</p></div>
           <p className="lede">Youth initiatives supported in Rwanda, Uganda, Burundi and South Sudan. The numbers describe reach; the purpose is access and possibility.</p>
         </div>
       </div>
